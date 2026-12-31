@@ -46,7 +46,8 @@ Ideen für neue Funktionen: **„Issues“** → **„New issue“** → **„Ve
 - Quest-, NPC- und Gegenstandsdaten wurden aus **QuestieDB** / **Questie** erzeugt
   (https://github.com/Questie/Questie). Diese Inhalte stehen unter den Lizenzbedingungen des Questie-Projekts;
   das Questie-Team erlaubt die Weiterverwendung unter GPLv3. Alu Guide ist kein Questie-Projekt.
-- Ergänzende Angaben aus dem **WoW-Wiki** (https://warcraft.wiki.gg), Lizenz siehe dort.
+- Ergänzende Angaben aus dem **WoW-Wiki** (https://warcraft.wiki.gg), lizenziert unter
+  Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); diese Lizenz ist mit der GPLv3 vereinbar.
 - World of Warcraft ist eine Marke von Blizzard Entertainment. Dieses Addon steht in keiner Verbindung zu Blizzard.
 
 Copyright (C) 2026 Alu. Alu Guide steht unter der **GNU General Public License v3.0** (siehe `LICENSE.md`):

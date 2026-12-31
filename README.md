@@ -43,6 +43,11 @@ und hier unter **„Issues“** → **„New issue“** → **„Fehler melden�
 
 Ideen für neue Funktionen: **„Issues“** → **„New issue“** → **„Verbesserungsvorschlag“**.
 
+## Liebe hoch ❤
+
+Alu Guide ist und bleibt kostenlos. Wenn er dir beim Leveln hilft und du mir einen Kaffee spendieren möchtest:
+**https://ko-fi.com/aluguide** – danke!
+
 ## Quellen und Lizenz
 
 - Quest-, NPC- und Gegenstandsdaten wurden aus **QuestieDB** / **Questie** erzeugt

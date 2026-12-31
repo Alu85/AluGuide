@@ -187,6 +187,7 @@ SlashCmdList.ALUGUIDE = function(msg)
   print("  /nachkauf  Nachkauf-Liste · /plunder  Plunderverkauf · /taschen  Taschen aufräumen")
   print("  /aufraeumen  Questlog aufräumen · /abgeben  Abgaben · /ahpreise  Auktionshaus-Preise")
   print("  /belohnung  Questbelohnungen · /autoquest  Quests annehmen/abgeben · /ruhestein  Ruhestein")
+  print("  " .. C("ffd100", "Alt+Klick") .. " auf einen Gegenstand in der Tasche: wird beim nächsten Händler verkauft (nochmal = aufheben, Liste: /plunder liste)")
   print("  " .. C("ff9933", "/alu fehler") .. "  Fehler melden (Bericht zum Kopieren)")
   print("  Fehler und Ideen: " .. C("66ccff", SUPPORT_URL))
 end

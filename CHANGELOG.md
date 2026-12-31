@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.8.2
+- Hilfe (`/alu`) und Beschreibung erklären das Markieren zum Verkaufen per Alt+Klick
+
 ## 1.8.1
 - Fehler melden: Bericht und Hilfe zeigen die Meldeadresse github.com/Alu85/AluGuide/issues
 - Vorlagen "Fehler melden" und "Verbesserungsvorschlag" auf GitHub

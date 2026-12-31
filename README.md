@@ -12,6 +12,8 @@ Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
 - **Questbelohnung** passend zu Klasse und Talenten wählen (`/belohnung`).
 - **Questlog aufräumen** (`/aufraeumen`): graue Quests, die nichts mehr bringen.
 - **Plunder verkaufen** und **reparieren** beim Händler (`/plunder`, `/taschen`), mit Auktionshaus-Prüfung.
+- **Selbst zum Verkauf markieren:** **Alt+Klick** auf einen Gegenstand in der Tasche – er wird beim nächsten Händler
+  automatisch verkauft. Nochmal Alt+Klick hebt die Markierung auf; im Tooltip steht, ob er markiert ist (`/plunder liste`).
 - **Auktionshaus-Preise** scannen und im Tooltip anzeigen (`/ahpreise`).
 - **Nachkauf-Liste** für Gifte, Reagenzien usw. (`/nachkauf`).
 - **Rezept-Schutz**: Rezepte, die einer deiner Charaktere noch lernen kann, werden nicht verkauft (`/rezepte`).

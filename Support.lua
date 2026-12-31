@@ -191,3 +191,60 @@ SlashCmdList.ALUGUIDE = function(msg)
   print("  " .. C("ff9933", "/alu fehler") .. "  Fehler melden (Bericht zum Kopieren)")
   print("  Fehler und Ideen: " .. C("66ccff", SUPPORT_URL))
 end
+
+---------------------------------------------------------------------------
+-- Neue Version? Addons dürfen nicht ins Internet - deshalb tauschen Alu-Guide-Nutzer in Gilde und Gruppe
+-- unauffällig ihre Versionsnummer aus. Hat jemand eine neuere, kommt einmal ein Hinweis im Chat.
+---------------------------------------------------------------------------
+local VPREFIX = "AluGuideVer"
+local function VerNum(v)
+  local a, b, c = tostring(v or ""):match("^(%d+)%.(%d+)%.?(%d*)")
+  if not a then return 0 end
+  return tonumber(a) * 10000 + tonumber(b) * 100 + (tonumber(c) or 0)
+end
+local myVer = Meta("Version")
+local notified = false
+local function Notify(newer)
+  if notified then return end
+  notified = true
+  print(PREFIX .. C("ff9933", "Neue Version " .. newer .. " verfügbar (du hast " .. myVer .. ")") ..
+        " - bitte über WowUp aktualisieren oder hier laden: " .. C("66ccff", "github.com/Alu85/AluGuide/releases"))
+end
+
+local lastSend = {}
+local function SendVersion(channel)
+  if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return end
+  local now = GetTime()
+  if lastSend[channel] and now - lastSend[channel] < 60 then return end
+  lastSend[channel] = now
+  pcall(C_ChatInfo.SendAddonMessage, VPREFIX, myVer, channel)
+end
+
+local vev = CreateFrame("Frame")
+if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
+  pcall(C_ChatInfo.RegisterAddonMessagePrefix, VPREFIX)
+  vev:RegisterEvent("CHAT_MSG_ADDON")
+end
+vev:RegisterEvent("PLAYER_ENTERING_WORLD")
+vev:RegisterEvent("GROUP_ROSTER_UPDATE")
+vev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
+  if event == "CHAT_MSG_ADDON" then
+    if prefix ~= VPREFIX then return end
+    if VerNum(msg) > VerNum(myVer) then
+      DungeonGuideDB.newestVer = msg
+      Notify(msg)
+    end
+  elseif event == "PLAYER_ENTERING_WORLD" then
+    -- schon früher eine neuere Version gesehen und immer noch nicht aktualisiert?
+    local seen = DungeonGuideDB and DungeonGuideDB.newestVer
+    if seen and VerNum(seen) > VerNum(myVer) then C_Timer.After(10, function() Notify(seen) end) end
+    C_Timer.After(15, function()
+      if IsInGuild and IsInGuild() then SendVersion("GUILD") end
+      if IsInGroup and IsInGroup() then SendVersion(IsInRaid and IsInRaid() and "RAID" or "PARTY") end
+    end)
+  elseif event == "GROUP_ROSTER_UPDATE" then
+    if IsInGroup and IsInGroup() then
+      C_Timer.After(3, function() SendVersion(IsInRaid and IsInRaid() and "RAID" or "PARTY") end)
+    end
+  end
+end)

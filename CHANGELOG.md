@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.9.0
+- Neu: Hinweis auf neue Versionen – Alu-Guide-Nutzer in Gilde und Gruppe tauschen ihre Versionsnummer aus
+  (das Addon selbst darf nicht ins Internet); wer WowUp nutzt, bekommt das Update dort direkt angezeigt
+
 ## 1.8.2
 - Hilfe (`/alu`) und Beschreibung erklären das Markieren zum Verkaufen per Alt+Klick
 

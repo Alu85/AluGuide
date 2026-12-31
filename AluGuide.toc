@@ -1,0 +1,36 @@
+## Interface: 16001
+## Title: Alu Guide
+## Notes: WoW Forever - Level-, Quest- und Dungeonhelfer auf Deutsch (/alu)
+## Author: Alu
+## X-License: GPL-3.0
+## X-Copyright: Copyright (C) 2026 Alu
+## Version: 1.8.0
+## SavedVariables: DungeonGuideDB, DungeonGuideRecDB
+## SavedVariablesPerCharacter: DungeonGuideCharDB
+
+Data.lua
+DungeonGuide.lua
+LevelData.lua
+LevelDataHorde.lua
+LevelGuide.lua
+GuideData.lua
+GuideExtras.lua
+QuestItemData.lua
+Travel.lua
+Hearth.lua
+Guide.lua
+Recorder.lua
+AutoJunk.lua
+BagClean.lua
+Restock.lua
+AuctionPrices.lua
+Recipes.lua
+AutoQuest.lua
+QuestItems.lua
+QuestShare.lua
+Rewards.lua
+ExtraData.lua
+Hints.lua
+TurnIns.lua
+Cleanup.lua
+Support.lua

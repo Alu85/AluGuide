@@ -1,0 +1,13 @@
+# Änderungen
+
+## 1.8.0
+- Neu: Fehler melden (`/alu fehler`, Symbol im Schritt-Guide) und Befehlsübersicht (`/alu`)
+- Neu: Gebietswahl rechnet die Reisezeit mit ein (EP pro Minute) und zeigt eine Alternative
+- Neu: Titel zeigt „noch X Aufgaben“ für dein Level
+- Neu: Erinnerung, wenn die Auktionshaus-Preise älter als 2 Tage sind (Schritt-Guide, Chat, Tooltip)
+- Neu: Bankfach öffnet sich beim Bankier direkt
+- Neu: Rezept-Schutz über alle eigenen Charaktere
+- Questliste des Spiels per Symbol aus- und einblenden
+- Quest-Gegenstände links neben dem Schritt-Guide
+- Graue Quests werden nicht mehr automatisch angenommen; saisonale Quests sind ausgenommen
+- Umbenannt von „DungeonGuide“ in „Alu Guide“ (Ordner `AluGuide`)

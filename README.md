@@ -1,0 +1,52 @@
+# Alu Guide
+
+Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
+
+> Nur für den **deutschen** Spielclient gebaut. Viele Erkennungen laufen über deutsche Texte.
+
+## Was das Addon macht
+
+- **Schritt-Guide** (`/sg`): zeigt dir das beste Questgebiet für dein Level (EP pro Minute, inklusive Reisezeit), den nächsten Schritt, den Weg dorthin und eine Alternative.
+- **Dungeons** (`/dg`, `/dq`): welcher Dungeon gerade lohnt, welche Dungeon-Quests du hast und wo du die übrigen abholst.
+- **Quests automatisch** annehmen und abgeben (`/autoquest`), graue Quests ohne Nutzen werden übersprungen.
+- **Questbelohnung** passend zu Klasse und Talenten wählen (`/belohnung`).
+- **Questlog aufräumen** (`/aufraeumen`): graue Quests, die nichts mehr bringen.
+- **Plunder verkaufen** und **reparieren** beim Händler (`/plunder`, `/taschen`), mit Auktionshaus-Prüfung.
+- **Auktionshaus-Preise** scannen und im Tooltip anzeigen (`/ahpreise`).
+- **Nachkauf-Liste** für Gifte, Reagenzien usw. (`/nachkauf`).
+- **Rezept-Schutz**: Rezepte, die einer deiner Charaktere noch lernen kann, werden nicht verkauft (`/rezepte`).
+- **Ruhestein-Tipp** und **Abgaben auf dem Weg** (`/ruhestein`, `/abgeben`).
+- **Fehler melden** (`/alu fehler`): fertiger Bericht zum Kopieren.
+
+`/alu` zeigt alle Befehle im Spiel.
+
+## Installation
+
+**Mit WowUp (empfohlen, automatische Updates):**
+1. [WowUp](https://wowup.io) installieren und deinen WoW-Forever-Ordner einstellen.
+2. „Get Addons“ → „Install from URL“ → die Adresse dieser Seite einfügen → installieren.
+
+**Von Hand:**
+1. Unter „Releases“ die neueste `AluGuide.zip` herunterladen.
+2. Entpacken nach `World of Warcraft\_forever_\Interface\AddOns\`.
+   Danach muss dort ein Ordner `AluGuide` liegen, darin direkt die Dateien.
+3. WoW starten und in der Charakterauswahl unter „AddOns“ prüfen, dass „Alu Guide“ angehakt ist.
+
+Nach der Installation einmal ins Auktionshaus gehen und unten rechts **„Preise scannen“** drücken.
+
+## Fehler melden
+
+Im Spiel `/alu fehler` eingeben, kurz beschreiben, was passiert ist, den Text kopieren (Strg+A, Strg+C)
+und hier unter **„Issues“** einen neuen Eintrag anlegen (am besten mit Screenshot).
+
+## Quellen und Lizenz
+
+- Quest-, NPC- und Gegenstandsdaten wurden aus **QuestieDB** / **Questie** erzeugt
+  (https://github.com/Questie/Questie). Diese Inhalte stehen unter den Lizenzbedingungen des Questie-Projekts;
+  das Questie-Team erlaubt die Weiterverwendung unter GPLv3. Alu Guide ist kein Questie-Projekt.
+- Ergänzende Angaben aus dem **WoW-Wiki** (https://warcraft.wiki.gg), Lizenz siehe dort.
+- World of Warcraft ist eine Marke von Blizzard Entertainment. Dieses Addon steht in keiner Verbindung zu Blizzard.
+
+Copyright (C) 2026 Alu. Alu Guide steht unter der **GNU General Public License v3.0** (siehe `LICENSE.md`):
+Du darfst es nutzen, weitergeben und verändern, musst dabei aber den Urheber nennen, den Quellcode offenlegen
+und dieselbe Lizenz beibehalten.

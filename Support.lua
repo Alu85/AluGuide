@@ -1,0 +1,188 @@
+-- Alu Guide - Copyright (C) 2026 Alu - Lizenz: GNU GPL v3 (siehe LICENSE.md)
+-- Alu Guide - Fehler melden
+-- * merkt sich Lua-Fehler und blockierte Aktionen, die vom Addon kommen (letzte 10, gespeichert)
+-- * /alu fehler (oder Symbol im Schritt-Guide): Fenster mit fertigem Bericht zum Kopieren (Strg+A, Strg+C)
+--   -> per WhatsApp/Discord/Mail an den schicken, von dem man das Addon hat (Addons dürfen nichts selbst senden)
+-- /alu = Hilfe
+local ADDON, DG = ...
+
+local PREFIX = "|cff33ff99Alu Guide|r: "
+local function C(hex, s) return "|cff" .. hex .. s .. "|r" end
+local MAX_ERRORS = 10
+
+local function Errors()
+  DungeonGuideDB = DungeonGuideDB or {}
+  DungeonGuideDB.errors = DungeonGuideDB.errors or {}
+  return DungeonGuideDB.errors
+end
+
+local function Meta(field)
+  local f = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+  return f and f(ADDON, field) or "?"
+end
+
+---------------------------------------------------------------------------
+-- Fehler sammeln
+---------------------------------------------------------------------------
+local told = false
+local function Remember(kind, msg)
+  msg = tostring(msg or "?"):gsub("\r", "")
+  if #msg > 600 then msg = msg:sub(1, 600) .. " ..." end
+  local list = Errors()
+  for _, e in ipairs(list) do
+    if e.msg == msg then e.n = (e.n or 1) + 1; e.t = time(); return end
+  end
+  table.insert(list, 1, { kind = kind, msg = msg, t = time(), n = 1 })
+  while #list > MAX_ERRORS do table.remove(list) end
+  if not told then
+    told = true
+    C_Timer.After(1, function()
+      print(PREFIX .. C("ff9933", "Ein Fehler im Addon ist aufgetreten. Mit /alu fehler kannst du ihn melden."))
+    end)
+  end
+end
+
+-- Lua-Fehler: nur die, deren Text unseren Ordnernamen enthält (Ursprung im Addon)
+if geterrorhandler and seterrorhandler then
+  local orig = geterrorhandler()
+  seterrorhandler(function(msg, ...)
+    if type(msg) == "string" and (msg:find(ADDON, 1, true) or msg:find("DungeonGuide", 1, true)) then
+      pcall(Remember, "Lua-Fehler", msg)
+    end
+    if orig then return orig(msg, ...) end
+  end)
+end
+
+-- vom Spiel blockierte Aktionen ("Alu Guide wurde geblockt")
+local ev = CreateFrame("Frame")
+ev:RegisterEvent("ADDON_ACTION_BLOCKED")
+ev:RegisterEvent("ADDON_ACTION_FORBIDDEN")
+ev:SetScript("OnEvent", function(_, event, addon, func)
+  if addon == ADDON then
+    Remember(event == "ADDON_ACTION_BLOCKED" and "Blockiert" or "Verboten", tostring(func))
+  end
+end)
+
+-- für andere Teile des Addons: abgefangene Fehler (pcall) melden
+function DG.ReportError(where, err)
+  Remember("Abgefangen", tostring(where) .. ": " .. tostring(err))
+end
+
+---------------------------------------------------------------------------
+-- Bericht
+---------------------------------------------------------------------------
+local function Report()
+  local t = {}
+  local function add(s) t[#t + 1] = s end
+  local ver, build = "?", "?"
+  if GetBuildInfo then ver, build = GetBuildInfo() end
+  local class = UnitClass("player")
+  local race = UnitRace and UnitRace("player") or "?"
+  local zone = (GetRealZoneText and GetRealZoneText()) or "?"
+  local sub = GetSubZoneText and GetSubZoneText() or ""
+  local x, y
+  local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+  if map and C_Map.GetPlayerMapPosition then
+    local p = C_Map.GetPlayerMapPosition(map, "player")
+    if p then x, y = p:GetXY() end
+  end
+  add("=== Alu Guide Fehlerbericht ===")
+  add("Was ist passiert? -> (hier kurz beschreiben)")
+  add("")
+  add("Addon: " .. Meta("Version") .. " (" .. ADDON .. ")")
+  add("Spiel: " .. tostring(ver) .. " / " .. tostring(build) .. " / " .. (GetLocale and GetLocale() or "?"))
+  add("Charakter: Level " .. (UnitLevel("player") or "?") .. " " .. tostring(race) .. " " .. tostring(class) ..
+      " (" .. (UnitFactionGroup and UnitFactionGroup("player") or "?") .. ")" ..
+      ((DG.IsHC and DG.IsHC()) and " Hardcore" or ""))
+  add("Ort: " .. zone .. (sub ~= "" and (" - " .. sub) or "") ..
+      (x and string.format(" (%.1f, %.1f)", x * 100, y * 100) or "") .. (map and (" Karte " .. map) or ""))
+  if DG.GuideStatus then
+    local ok, s = pcall(DG.GuideStatus)
+    if ok and s then add("Schritt-Guide: " .. s) end
+  end
+  add("Datum: " .. date("%d.%m.%Y %H:%M"))
+  add("")
+  local list = Errors()
+  if #list == 0 then
+    add("Keine Fehler gespeichert.")
+  else
+    add("Letzte Fehler (neueste zuerst):")
+    for i, e in ipairs(list) do
+      add(i .. ") " .. date("%d.%m. %H:%M", e.t) .. " " .. e.kind .. (e.n > 1 and (" x" .. e.n) or "") .. ": " .. e.msg)
+    end
+  end
+  add("=== Ende ===")
+  return table.concat(t, "\n")
+end
+DG.SupportReport = Report
+
+---------------------------------------------------------------------------
+-- Fenster
+---------------------------------------------------------------------------
+local win
+local function Window()
+  if win then return win end
+  win = CreateFrame("Frame", "AluGuideSupport", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  win:SetSize(520, 380); win:SetPoint("CENTER"); win:SetFrameStrata("DIALOG")
+  win:EnableMouse(true); win:SetMovable(true); win:RegisterForDrag("LeftButton")
+  win:SetScript("OnDragStart", win.StartMoving); win:SetScript("OnDragStop", win.StopMovingOrSizing)
+  if win.SetBackdrop then
+    win:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+                      tile = true, tileSize = 16, edgeSize = 14, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+    win:SetBackdropColor(0, 0, 0, 0.92); win:SetBackdropBorderColor(1, 0.82, 0, 0.9)
+  end
+  local title = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  title:SetPoint("TOP", 0, -10); title:SetText("Alu Guide - Fehler melden")
+  local help = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  help:SetPoint("TOPLEFT", 12, -30); help:SetPoint("TOPRIGHT", -12, -30); help:SetJustifyH("LEFT")
+  help:SetText("1. Oben kurz beschreiben, was passiert ist.  2. Strg+A, dann Strg+C (kopieren).\n" ..
+               "3. Den Text (am besten mit Screenshot) an den schicken, von dem du das Addon hast.")
+  local close = CreateFrame("Button", nil, win, "UIPanelCloseButton")
+  close:SetPoint("TOPRIGHT", 2, 2)
+  local sf = CreateFrame("ScrollFrame", "AluGuideSupportScroll", win, "UIPanelScrollFrameTemplate")
+  sf:SetPoint("TOPLEFT", 12, -62); sf:SetPoint("BOTTOMRIGHT", -32, 40)
+  local eb = CreateFrame("EditBox", nil, sf)
+  eb:SetMultiLine(true); eb:SetAutoFocus(false); eb:SetFontObject(ChatFontNormal)
+  eb:SetWidth(470)
+  eb:SetScript("OnEscapePressed", function() win:Hide() end)
+  sf:SetScrollChild(eb)
+  win.eb = eb
+  local clear = CreateFrame("Button", nil, win, "UIPanelButtonTemplate")
+  clear:SetSize(150, 22); clear:SetPoint("BOTTOMLEFT", 12, 10); clear:SetText("Fehlerliste leeren")
+  clear:SetScript("OnClick", function()
+    DungeonGuideDB.errors = {}
+    eb:SetText(Report())
+    print(PREFIX .. "Gespeicherte Fehler gelöscht.")
+  end)
+  local sel = CreateFrame("Button", nil, win, "UIPanelButtonTemplate")
+  sel:SetSize(150, 22); sel:SetPoint("BOTTOMRIGHT", -12, 10); sel:SetText("Alles markieren")
+  sel:SetScript("OnClick", function() eb:SetFocus(); eb:HighlightText() end)
+  tinsert(UISpecialFrames, "AluGuideSupport")
+  return win
+end
+
+function DG.ShowSupport()
+  local w = Window()
+  w.eb:SetText(Report())
+  w:Show()
+  w.eb:SetFocus()
+  w.eb:HighlightText()
+end
+
+---------------------------------------------------------------------------
+-- /alu
+---------------------------------------------------------------------------
+SLASH_ALUGUIDE1 = "/alu"
+SlashCmdList.ALUGUIDE = function(msg)
+  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+  if msg == "fehler" or msg == "bug" or msg == "support" then
+    DG.ShowSupport()
+    return
+  end
+  print(PREFIX .. "Version " .. Meta("Version") .. " - die wichtigsten Befehle:")
+  print("  /sg  Schritt-Guide · /dg  Dungeon-Guide · /dq  Dungeon-Quests · /lg  Levelroute")
+  print("  /nachkauf  Nachkauf-Liste · /plunder  Plunderverkauf · /taschen  Taschen aufräumen")
+  print("  /aufraeumen  Questlog aufräumen · /abgeben  Abgaben · /ahpreise  Auktionshaus-Preise")
+  print("  /belohnung  Questbelohnungen · /autoquest  Quests annehmen/abgeben · /ruhestein  Ruhestein")
+  print("  " .. C("ff9933", "/alu fehler") .. "  Fehler melden (Bericht zum Kopieren)")
+end

@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.9.1
+- Hinweis auf neue Versionen kommt höchstens einmal am Tag
+
 ## 1.9.0
 - Neu: Hinweis auf neue Versionen – Alu-Guide-Nutzer in Gilde und Gruppe tauschen ihre Versionsnummer aus
   (das Addon selbst darf nicht ins Internet); wer WowUp nutzt, bekommt das Update dort direkt angezeigt

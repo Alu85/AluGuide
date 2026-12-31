@@ -203,10 +203,11 @@ local function VerNum(v)
   return tonumber(a) * 10000 + tonumber(b) * 100 + (tonumber(c) or 0)
 end
 local myVer = Meta("Version")
-local notified = false
+-- höchstens einmal am Tag (über alle Charaktere)
 local function Notify(newer)
-  if notified then return end
-  notified = true
+  local today = date("%Y-%m-%d")
+  if DungeonGuideDB.verNotifiedDay == today then return end
+  DungeonGuideDB.verNotifiedDay = today
   print(PREFIX .. C("ff9933", "Neue Version " .. newer .. " verfügbar (du hast " .. myVer .. ")") ..
         " - bitte über WowUp aktualisieren oder hier laden: " .. C("66ccff", "github.com/Alu85/AluGuide/releases"))
 end

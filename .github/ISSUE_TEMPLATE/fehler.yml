@@ -1,0 +1,29 @@
+name: Fehler melden
+description: Etwas funktioniert nicht oder es kommt eine Fehlermeldung
+title: "[Fehler] "
+labels: ["Fehler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du hilfst, Alu Guide besser zu machen!
+        Am einfachsten: im Spiel `/alu fehler` eingeben, kurz beschreiben, was passiert ist,
+        den Text kopieren (Strg+A, Strg+C) und unten einfügen.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, was hast du erwartet, was ist stattdessen passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: bericht
+    attributes:
+      label: Fehlerbericht aus dem Spiel
+      description: Text aus `/alu fehler` hier einfügen
+      render: text
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Screenshots
+      description: Bilder einfach hier hineinziehen (Screenshots liegen im Ordner `_forever_\Screenshots`)

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.8.1
+- Fehler melden: Bericht und Hilfe zeigen die Meldeadresse github.com/Alu85/AluGuide/issues
+- Vorlagen "Fehler melden" und "Verbesserungsvorschlag" auf GitHub
+
 ## 1.8.0
 - Neu: Fehler melden (`/alu fehler`, Symbol im Schritt-Guide) und Befehlsübersicht (`/alu`)
 - Neu: Gebietswahl rechnet die Reisezeit mit ein (EP pro Minute) und zeigt eine Alternative

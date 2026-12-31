@@ -37,7 +37,9 @@ Nach der Installation einmal ins Auktionshaus gehen und unten rechts **„Preise
 ## Fehler melden
 
 Im Spiel `/alu fehler` eingeben, kurz beschreiben, was passiert ist, den Text kopieren (Strg+A, Strg+C)
-und hier unter **„Issues“** einen neuen Eintrag anlegen (am besten mit Screenshot).
+und hier unter **„Issues“** → **„New issue“** → **„Fehler melden“** einfügen (am besten mit Screenshot).
+
+Ideen für neue Funktionen: **„Issues“** → **„New issue“** → **„Verbesserungsvorschlag“**.
 
 ## Quellen und Lizenz
 

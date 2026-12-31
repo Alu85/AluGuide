@@ -4,7 +4,8 @@
 ## Author: Alu
 ## X-License: GPL-3.0
 ## X-Copyright: Copyright (C) 2026 Alu
-## Version: 1.8.0
+## X-Website: https://github.com/Alu85/AluGuide
+## Version: 1.8.1
 ## SavedVariables: DungeonGuideDB, DungeonGuideRecDB
 ## SavedVariablesPerCharacter: DungeonGuideCharDB
 

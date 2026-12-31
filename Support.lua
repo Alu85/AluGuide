@@ -2,13 +2,14 @@
 -- Alu Guide - Fehler melden
 -- * merkt sich Lua-Fehler und blockierte Aktionen, die vom Addon kommen (letzte 10, gespeichert)
 -- * /alu fehler (oder Symbol im Schritt-Guide): Fenster mit fertigem Bericht zum Kopieren (Strg+A, Strg+C)
---   -> per WhatsApp/Discord/Mail an den schicken, von dem man das Addon hat (Addons dürfen nichts selbst senden)
+--   -> auf GitHub (Issues) melden oder weiterschicken (Addons dürfen nichts selbst senden)
 -- /alu = Hilfe
 local ADDON, DG = ...
 
 local PREFIX = "|cff33ff99Alu Guide|r: "
 local function C(hex, s) return "|cff" .. hex .. s .. "|r" end
 local MAX_ERRORS = 10
+local SUPPORT_URL = "github.com/Alu85/AluGuide/issues"
 
 local function Errors()
   DungeonGuideDB = DungeonGuideDB or {}
@@ -88,6 +89,7 @@ local function Report()
   end
   add("=== Alu Guide Fehlerbericht ===")
   add("Was ist passiert? -> (hier kurz beschreiben)")
+  add("Melden unter: " .. SUPPORT_URL)
   add("")
   add("Addon: " .. Meta("Version") .. " (" .. ADDON .. ")")
   add("Spiel: " .. tostring(ver) .. " / " .. tostring(build) .. " / " .. (GetLocale and GetLocale() or "?"))
@@ -136,7 +138,8 @@ local function Window()
   local help = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   help:SetPoint("TOPLEFT", 12, -30); help:SetPoint("TOPRIGHT", -12, -30); help:SetJustifyH("LEFT")
   help:SetText("1. Oben kurz beschreiben, was passiert ist.  2. Strg+A, dann Strg+C (kopieren).\n" ..
-               "3. Den Text (am besten mit Screenshot) an den schicken, von dem du das Addon hast.")
+               "3. Auf " .. SUPPORT_URL .. " als \"Fehler melden\" einfügen (mit Screenshot),\n" ..
+               "    oder an den schicken, von dem du das Addon hast.")
   local close = CreateFrame("Button", nil, win, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", 2, 2)
   local sf = CreateFrame("ScrollFrame", "AluGuideSupportScroll", win, "UIPanelScrollFrameTemplate")
@@ -185,4 +188,5 @@ SlashCmdList.ALUGUIDE = function(msg)
   print("  /aufraeumen  Questlog aufräumen · /abgeben  Abgaben · /ahpreise  Auktionshaus-Preise")
   print("  /belohnung  Questbelohnungen · /autoquest  Quests annehmen/abgeben · /ruhestein  Ruhestein")
   print("  " .. C("ff9933", "/alu fehler") .. "  Fehler melden (Bericht zum Kopieren)")
+  print("  Fehler und Ideen: " .. C("66ccff", SUPPORT_URL))
 end

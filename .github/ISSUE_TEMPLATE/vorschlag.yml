@@ -1,0 +1,22 @@
+name: Verbesserungsvorschlag
+description: Idee für eine neue Funktion oder eine Verbesserung
+title: "[Idee] "
+labels: ["Idee"]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Deine Idee
+      description: Was soll das Addon können oder besser machen?
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Wofür brauchst du das?
+      description: In welcher Situation im Spiel würde dir das helfen?
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Screenshots
+      description: Optional, Bilder einfach hier hineinziehen

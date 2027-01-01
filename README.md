@@ -6,21 +6,21 @@ Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
 
 ## Was das Addon macht
 
-- **Schritt-Guide** (`/sg`): zeigt dir das beste Questgebiet für dein Level (EP pro Minute, inklusive Reisezeit), den nächsten Schritt, den Weg dorthin und eine Alternative.
-- **Dungeons** (`/dq`): welcher Dungeon gerade lohnt, welche Dungeon-Quests du hast und wo du die übrigen abholst.
-- **Quests automatisch** annehmen und abgeben (`/autoquest`), graue Quests ohne Nutzen werden übersprungen.
-- **Questbelohnung** passend zu Klasse und Talenten wählen (`/belohnung`).
-- **Questlog aufräumen** (`/aufraeumen`): graue Quests, die nichts mehr bringen.
-- **Plunder verkaufen** und **reparieren** beim Händler (`/plunder`, `/taschen`), mit Auktionshaus-Prüfung.
+- **Schritt-Guide** (`/ag guide`): zeigt dir das beste Questgebiet für dein Level (EP pro Minute, inklusive Reisezeit), den nächsten Schritt, den Weg dorthin und eine Alternative.
+- **Dungeons** (`/ag dungeon`): welcher Dungeon gerade lohnt, welche Dungeon-Quests du hast und wo du die übrigen abholst.
+- **Quests automatisch** annehmen und abgeben (`/ag autoquest`), graue Quests ohne Nutzen werden übersprungen.
+- **Questbelohnung** passend zu Klasse und Talenten wählen (`/ag belohnung`).
+- **Questlog aufräumen** (`/ag aufraeumen`): graue Quests, die nichts mehr bringen.
+- **Plunder verkaufen** und **reparieren** beim Händler (`/ag plunder`, `/ag taschen`), mit Auktionshaus-Prüfung.
 - **Selbst zum Verkauf markieren:** **Alt+Klick** auf einen Gegenstand in der Tasche – er wird beim nächsten Händler
-  automatisch verkauft. Nochmal Alt+Klick hebt die Markierung auf; im Tooltip steht, ob er markiert ist (`/plunder liste`).
-- **Auktionshaus-Preise** scannen und im Tooltip anzeigen (`/ahpreise`).
-- **Nachkauf-Liste** für Gifte, Reagenzien usw. (`/nachkauf`).
-- **Rezept-Schutz**: Rezepte, die einer deiner Charaktere noch lernen kann, werden nicht verkauft (`/rezepte`).
-- **Ruhestein-Tipp** und **Abgaben auf dem Weg** (`/ruhestein`, `/abgeben`).
-- **Fehler melden** (`/alu fehler`): fertiger Bericht zum Kopieren.
+  automatisch verkauft. Nochmal Alt+Klick hebt die Markierung auf; im Tooltip steht, ob er markiert ist (`/ag plunder liste`).
+- **Auktionshaus-Preise** scannen und im Tooltip anzeigen (`/ag ah`).
+- **Nachkauf-Liste** für Gifte, Reagenzien usw. (`/ag nachkauf`).
+- **Rezept-Schutz**: Rezepte, die einer deiner Charaktere noch lernen kann, werden nicht verkauft (`/ag rezepte`).
+- **Ruhestein-Tipp** und **Abgaben auf dem Weg** (`/ag ruhestein`, `/ag abgeben`).
+- **Fehler melden** (`/ag fehler`): fertiger Bericht zum Kopieren.
 
-`/alu` zeigt alle Befehle im Spiel. Der Knopf an der Minikarte öffnet den Schritt-Guide (Rechtsklick: Dungeon-Quests).
+`/ag` zeigt alle Befehle im Spiel – alles läuft über `/ag` (für **A**lu **G**uide). Der Knopf an der Minikarte öffnet den Schritt-Guide (Rechtsklick: Dungeon-Quests).
 
 ## Installation
 
@@ -38,7 +38,7 @@ Nach der Installation einmal ins Auktionshaus gehen und unten rechts **„Preise
 
 ## Fehler melden
 
-Im Spiel `/alu fehler` eingeben, kurz beschreiben, was passiert ist, den Text kopieren (Strg+A, Strg+C)
+Im Spiel `/ag fehler` eingeben, kurz beschreiben, was passiert ist, den Text kopieren (Strg+A, Strg+C)
 und hier unter **„Issues“** → **„New issue“** → **„Fehler melden“** einfügen (am besten mit Screenshot).
 
 Ideen für neue Funktionen: **„Issues“** → **„New issue“** → **„Verbesserungsvorschlag“**.

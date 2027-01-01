@@ -1,9 +1,9 @@
 -- Alu Guide - Copyright (C) 2026 Alu - Lizenz: GNU GPL v3 (siehe LICENSE.md)
 -- Alu Guide - Fehler melden
 -- * merkt sich Lua-Fehler und blockierte Aktionen, die vom Addon kommen (letzte 10, gespeichert)
--- * /alu fehler (oder Symbol im Schritt-Guide): Fenster mit fertigem Bericht zum Kopieren (Strg+A, Strg+C)
+-- * /ag fehler (oder Symbol im Schritt-Guide): Fenster mit fertigem Bericht zum Kopieren (Strg+A, Strg+C)
 --   -> auf GitHub (Issues) melden oder weiterschicken (Addons dürfen nichts selbst senden)
--- /alu = Hilfe
+-- /ag = alle Befehle (Hilfe), /ag <was> = Befehl
 local ADDON, DG = ...
 
 local PREFIX = "|cff33ff99Alu Guide|r: "
@@ -38,7 +38,7 @@ local function Remember(kind, msg)
   if not told then
     told = true
     C_Timer.After(1, function()
-      print(PREFIX .. C("ff9933", "Ein Fehler im Addon ist aufgetreten. Mit /alu fehler kannst du ihn melden."))
+      print(PREFIX .. C("ff9933", "Ein Fehler im Addon ist aufgetreten. Mit /ag fehler kannst du ihn melden."))
     end)
   end
 end
@@ -175,21 +175,48 @@ end
 ---------------------------------------------------------------------------
 -- /alu
 ---------------------------------------------------------------------------
-SLASH_ALUGUIDE1 = "/alu"
-SlashCmdList.ALUGUIDE = function(msg)
-  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-  if msg == "fehler" or msg == "bug" or msg == "support" then
-    DG.ShowSupport()
-    return
-  end
-  print(PREFIX .. "Version " .. Meta("Version") .. " - die wichtigsten Befehle:")
-  print("  /sg  Schritt-Guide (auch Linksklick auf den Minikarten-Knopf) · /dq  Dungeon-Quests · /lg  Levelroute")
-  print("  /nachkauf  Nachkauf-Liste · /plunder  Plunderverkauf · /taschen  Taschen aufräumen")
-  print("  /aufraeumen  Questlog aufräumen · /abgeben  Abgaben · /ahpreise  Auktionshaus-Preise")
-  print("  /belohnung  Questbelohnungen · /autoquest  Quests annehmen/abgeben · /ruhestein  Ruhestein")
-  print("  " .. C("ffd100", "Alt+Klick") .. " auf einen Gegenstand in der Tasche: wird beim nächsten Händler verkauft (nochmal = aufheben, Liste: /plunder liste)")
-  print("  " .. C("ff9933", "/alu fehler") .. "  Fehler melden (Bericht zum Kopieren)")
+-- /ag = ein Befehl für alles ("Alu Guide"). /ag <was> [weitere Angaben] leitet an den jeweiligen Teil weiter.
+-- Die alten Einzelbefehle (/sg, /dq, /nachkauf ...) und /alu funktionieren weiter.
+local SUB = {
+  guide = "DGSTEPGUIDE", sg = "DGSTEPGUIDE", schritt = "DGSTEPGUIDE",
+  dungeon = "DGDQ", dungeons = "DGDQ", dq = "DGDQ",
+  route = "DGLEVELGUIDE", lg = "DGLEVELGUIDE",
+  jetzt = "DUNGEONGUIDE", minimap = "DUNGEONGUIDE", knopf = "DUNGEONGUIDE",
+  nachkauf = "DGRESTOCK", plunder = "DGJUNK", taschen = "DGBAGS",
+  aufraeumen = "DGCLEANUP", ["aufräumen"] = "DGCLEANUP", abgeben = "DGABGEBEN",
+  ah = "DGAHPRICES", ahpreise = "DGAHPRICES", belohnung = "DGREWARD", autoquest = "DGAUTOQUEST",
+  ruhestein = "DGHEARTH", rezepte = "DGREZEPTE", klasse = "DGKLASSE", teilen = "DGSHARE",
+  reparieren = "DGREPAIR", questitems = "DGQUESTITEMS", rec = "DGRECORD",
+}
+local KEEP_WORD = { jetzt = true, minimap = true, knopf = true }  -- diese Wörter gehen mit an den Befehl
+
+local function Help()
+  print(PREFIX .. "Version " .. Meta("Version") .. " - alle Befehle beginnen mit " .. C("ffd100", "/ag") .. ":")
+  print("  /ag guide  Schritt-Guide (auch Linksklick auf den Minikarten-Knopf) · /ag dungeon  Dungeon-Quests · /ag route  Levelroute")
+  print("  /ag jetzt  optimale Dungeons im Chat · /ag minimap  Minikarten-Knopf an/aus · /ag knopf  Knopf zurück an die Minikarte")
+  print("  /ag nachkauf  Nachkauf-Liste · /ag plunder  Plunderverkauf · /ag taschen  Taschen aufräumen")
+  print("  /ag aufraeumen  Questlog aufräumen · /ag abgeben  Abgaben · /ag ah  Auktionshaus-Preise")
+  print("  /ag belohnung  Questbelohnungen · /ag autoquest  Quests annehmen/abgeben · /ag ruhestein  Ruhestein")
+  print("  /ag rezepte  Rezepte deiner Charaktere · /ag klasse  Klassenquests")
+  print("  " .. C("ffd100", "Alt+Klick") .. " auf einen Gegenstand in der Tasche: wird beim nächsten Händler verkauft (nochmal = aufheben, Liste: /ag plunder liste)")
+  print("  " .. C("ff9933", "/ag fehler") .. "  Fehler melden (Bericht zum Kopieren)")
   print("  Fehler und Ideen: " .. C("66ccff", SUPPORT_URL))
+end
+
+SLASH_ALUGUIDE1 = "/ag"
+SLASH_ALUGUIDE2 = "/alu"
+SlashCmdList.ALUGUIDE = function(msg)
+  msg = (msg or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local word, rest = msg:match("^(%S+)%s*(.-)$")
+  word = word and word:lower()
+  if not word or word == "" or word == "hilfe" or word == "help" then Help() return end
+  if word == "fehler" or word == "bug" or word == "support" then DG.ShowSupport() return end
+  local key = SUB[word]
+  if key and SlashCmdList[key] then
+    SlashCmdList[key](KEEP_WORD[word] and word or rest)
+  else
+    print(PREFIX .. "Unbekannter Befehl: " .. word .. "  (/ag zeigt alle Befehle)")
+  end
 end
 
 ---------------------------------------------------------------------------

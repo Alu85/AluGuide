@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.9.3
+- Neu: ein Befehl für alles – `/ag` (Alu Guide): `/ag guide`, `/ag dungeon`, `/ag jetzt`, `/ag knopf`, `/ag fehler` …
+  `/ag` allein zeigt alle Befehle. Die alten Befehle (`/sg`, `/dq`, `/dg`, `/alu` …) funktionieren weiter.
+
 ## 1.9.2
 - Altes Dungeon-Fenster (Dungeonliste) entfernt
 - Minikarten-Knopf: Linksklick öffnet den Schritt-Guide, Rechtsklick die Dungeon-Quests

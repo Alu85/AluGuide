@@ -169,7 +169,7 @@ local function CreateMinimapButton()
     GameTooltip:AddLine("Linksklick: Schritt-Guide ein/aus", 1, 1, 1)
     GameTooltip:AddLine("Rechtsklick: Dungeon-Quests", 1, 1, 1)
     GameTooltip:AddLine("Ziehen: frei auf dem Bildschirm verschieben", 1, 1, 1)
-    GameTooltip:AddLine("/dg knopf - zurück an die Minikarte", 0.6, 0.6, 0.6)
+    GameTooltip:AddLine("/ag knopf - zurück an die Minikarte · /ag - alle Befehle", 0.6, 0.6, 0.6)
     GameTooltip:Show()
   end)
   btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -254,7 +254,7 @@ SlashCmdList.DUNGEONGUIDE = function(msg)
     DG.minimapButton:Show()
     UpdateMinimapPos(DG.minimapButton)
   elseif msg == "hilfe" or msg == "help" then
-    print(PREFIX .. "/sg - Schritt-Guide  |  /dq - Dungeon-Quests  |  /lg - Levelroute  |  /dg jetzt - optimale Dungeons im Chat  |  /dg minimap - Knopf an/aus  |  /dg knopf - Knopf zurück an die Minikarte  |  /alu - alle Befehle")
+    if SlashCmdList.ALUGUIDE then SlashCmdList.ALUGUIDE("") end
   else
     DG.Toggle()  -- früher das alte Dungeon-Fenster, jetzt Dungeon-Quests
   end

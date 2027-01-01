@@ -1107,7 +1107,7 @@ local function CreateGuideFrame()
     function() SetCompact(not Compact()) end,
     "Interface\\Buttons\\UI-MinusButton-Up")
 
-  local bug = Icon({ "Fehler melden", "Bericht mit den letzten Fehlern zum Kopieren und Weiterschicken (/alu fehler)" },
+  local bug = Icon({ "Fehler melden", "Bericht mit den letzten Fehlern zum Kopieren und Weiterschicken (/ag fehler)" },
     function() if DG.ShowSupport then DG.ShowSupport() end end,
     "Interface\\Icons\\INV_Misc_Note_01")
 

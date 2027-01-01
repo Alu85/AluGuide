@@ -1,11 +1,11 @@
 ## Interface: 16001
 ## Title: Alu Guide
-## Notes: WoW Forever - Level-, Quest- und Dungeonhelfer auf Deutsch (/alu)
+## Notes: WoW Forever - Level-, Quest- und Dungeonhelfer auf Deutsch (/ag)
 ## Author: Alu
 ## X-License: GPL-3.0
 ## X-Copyright: Copyright (C) 2026 Alu
 ## X-Website: https://github.com/Alu85/AluGuide
-## Version: 1.9.2
+## Version: 1.9.3
 ## SavedVariables: DungeonGuideDB, DungeonGuideRecDB
 ## SavedVariablesPerCharacter: DungeonGuideCharDB
 

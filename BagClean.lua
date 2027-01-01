@@ -112,8 +112,22 @@ if hooksecurefunc and HandleModifiedItemClick then
 end
 
 -- im Tooltip kennzeichnen
+-- markiert: orange Zeile. In der Tasche außerdem ein Hinweis, wie man markiert (nur verkäufliche Gegenstände).
+local function InBag(tt)
+  local owner = tt.GetOwner and tt:GetOwner()
+  return owner and owner.GetBagID and true or false
+end
 local function MarkLine(tt, id)
-  if id and Marks()[id] then tt:AddLine("|cffff9933Alu Guide: wird beim Händler verkauft|r") end
+  if not id then return end
+  if Marks()[id] then
+    tt:AddLine("|cffff9933Alu Guide: wird beim Händler verkauft|r" ..
+               (InBag(tt) and " |cff9d9d9d(Alt+Klick = aufheben)|r" or ""))
+  elseif InBag(tt) then
+    local price = select(11, (C_Item and C_Item.GetItemInfo or GetItemInfo)(id))
+    if price and price > 0 then
+      tt:AddLine("|cff9d9d9dAlt+Klick: beim nächsten Händler verkaufen|r")
+    end
+  end
 end
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
   TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tt, data)

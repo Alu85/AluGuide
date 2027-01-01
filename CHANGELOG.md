@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.9.4
+- Tooltip in der Tasche: Hinweis „Alt+Klick: beim nächsten Händler verkaufen“ (bei markierten: „Alt+Klick = aufheben“)
+
 ## 1.9.3
 - Neu: ein Befehl für alles – `/ag` (Alu Guide): `/ag guide`, `/ag dungeon`, `/ag jetzt`, `/ag knopf`, `/ag fehler` …
   `/ag` allein zeigt alle Befehle. Die alten Befehle (`/sg`, `/dq`, `/dg`, `/alu` …) funktionieren weiter.

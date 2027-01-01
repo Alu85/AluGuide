@@ -106,167 +106,14 @@ local function BuildDetails(d)
 end
 
 ---------------------------------------------------------------------------
--- Fenster (DG.BuildDetails für Tests)
+-- Dungeon-Infos (DG.BuildDetails für Tests)
 ---------------------------------------------------------------------------
 DG.BuildDetails = BuildDetails
 DG.GetStatus = GetStatus
-local frame, listChild, detailChild, detailText, buttons, selected
-local ROW_H = 20
-
-local function Visible()
-  local lvl = UnitLevel("player")
-  local out = {}
-  for _, d in ipairs(DG.Dungeons) do
-    local show = true
-    if d.raid and not DungeonGuideDB.showRaids then show = false end
-    if DungeonGuideDB.hideOtherFaction and d.faction and d.faction ~= playerFaction then show = false end
-    if DungeonGuideDB.onlySuitable then
-      local s = GetStatus(d, lvl)
-      if s == "low" or s == "high" then show = false end
-    end
-    if show then out[#out + 1] = d end
-  end
-  return out
-end
-
-local function ShowDetails(d)
-  selected = d
-  detailText:SetText(BuildDetails(d))
-  detailChild:SetHeight(detailText:GetStringHeight() + 20)
-  for _, b in ipairs(buttons) do
-    if b.data == d then b.sel:Show() else b.sel:Hide() end
-  end
-end
-
-local function RefreshList()
-  if not frame then return end
-  local lvl = UnitLevel("player")
-  local list = Visible()
-  for i, d in ipairs(list) do
-    local b = buttons[i]
-    if not b then
-      b = CreateFrame("Button", nil, listChild)
-      b:SetSize(230, ROW_H)
-      b:SetPoint("TOPLEFT", 0, -(i - 1) * ROW_H)
-      b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-      b.sel = b:CreateTexture(nil, "BACKGROUND")
-      b.sel:SetAllPoints()
-      b.sel:SetColorTexture(1, 0.82, 0, 0.25)
-      b.sel:Hide()
-      b.lvl = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-      b.lvl:SetPoint("RIGHT", -4, 0)
-      b.lvl:SetJustifyH("RIGHT")
-      b.label = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-      b.label:SetPoint("LEFT", 4, 0)
-      b.label:SetPoint("RIGHT", b.lvl, "LEFT", -4, 0)
-      b.label:SetJustifyH("LEFT")
-      b.label:SetWordWrap(false)
-      b:SetScript("OnClick", function(self) ShowDetails(self.data) end)
-      b:SetScript("OnEnter", function(self)
-        local dd = self.data
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:AddLine(dd.name)
-        GameTooltip:AddLine("Bereich " .. RangeText(dd) .. "  |  optimal " .. OptText(dd), 1, 1, 1)
-        local s = STATUS[GetStatus(dd, UnitLevel("player"))]
-        GameTooltip:AddLine("|cff" .. s.color .. s.text .. "|r")
-        GameTooltip:Show()
-      end)
-      b:SetScript("OnLeave", function() GameTooltip:Hide() end)
-      buttons[i] = b
-    end
-    b.data = d
-    local st = STATUS[GetStatus(d, lvl)]
-    b.label:SetText(Colorize(st.color, d.name) .. (d.new and Colorize("66ccff", " *") or ""))
-    b.lvl:SetText(Colorize(st.color, RangeText(d)))
-    b:Show()
-  end
-  for i = #list + 1, #buttons do buttons[i]:Hide() end
-  listChild:SetHeight(math.max(1, #list * ROW_H))
-
-  -- Auswahl halten oder ersten optimalen Dungeon wählen
-  local keep
-  for _, d in ipairs(list) do if d == selected then keep = d end end
-  if not keep then
-    for _, d in ipairs(list) do
-      if GetStatus(d, lvl) == "optimal" then keep = d; break end
-    end
-  end
-  keep = keep or list[1]
-  if keep then ShowDetails(keep) else detailText:SetText("Keine Dungeons für diesen Filter.") end
-  frame.TitleText:SetText("Alu Guide - Level " .. lvl .. " (" .. (playerFaction == "Horde" and "Horde" or "Allianz") .. ")")
-end
-
-local function MakeCheck(parent, label, key, x)
-  local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
-  cb:SetSize(24, 24)
-  cb:SetPoint("BOTTOMLEFT", x, 10)
-  local fs = cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  fs:SetPoint("LEFT", cb, "RIGHT", 2, 0)
-  fs:SetText(label)
-  cb:SetChecked(DungeonGuideDB[key])
-  cb:SetScript("OnClick", function(self)
-    DungeonGuideDB[key] = self:GetChecked() and true or false
-    RefreshList()
-  end)
-  return cb
-end
-
-local function CreateMainFrame()
-  frame = CreateFrame("Frame", "DungeonGuideFrame", UIParent, "BasicFrameTemplateWithInset")
-  frame:SetSize(800, 480)
-  frame:SetPoint("CENTER")
-  frame:SetMovable(true)
-  frame:EnableMouse(true)
-  frame:RegisterForDrag("LeftButton")
-  frame:SetScript("OnDragStart", frame.StartMoving)
-  frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
-  frame:SetClampedToScreen(true)
-  frame:SetFrameStrata("HIGH")
-  tinsert(UISpecialFrames, "DungeonGuideFrame") -- ESC schließt
-  frame:Hide()
-
-  -- Liste links
-  local ls = CreateFrame("ScrollFrame", "DungeonGuideListScroll", frame, "UIPanelScrollFrameTemplate")
-  ls:SetPoint("TOPLEFT", 12, -32)
-  ls:SetPoint("BOTTOMLEFT", 12, 44)
-  ls:SetWidth(232)
-  listChild = CreateFrame("Frame", nil, ls)
-  listChild:SetSize(232, 1)
-  ls:SetScrollChild(listChild)
-  buttons = {}
-
-  -- Details rechts
-  local ds = CreateFrame("ScrollFrame", "DungeonGuideDetailScroll", frame, "UIPanelScrollFrameTemplate")
-  ds:SetPoint("TOPLEFT", ls, "TOPRIGHT", 30, 0)
-  ds:SetPoint("BOTTOMRIGHT", -32, 44)
-  detailChild = CreateFrame("Frame", nil, ds)
-  detailChild:SetSize(500, 1)
-  ds:SetScrollChild(detailChild)
-  detailText = detailChild:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  detailText:SetPoint("TOPLEFT", 4, -4)
-  detailText:SetWidth(490)
-  detailText:SetJustifyH("LEFT")
-  detailText:SetJustifyV("TOP")
-  detailText:SetSpacing(2)
-
-  -- Filter unten
-  MakeCheck(frame, "Nur passende", "onlySuitable", 14)
-  MakeCheck(frame, "Schlachtzüge", "showRaids", 124)
-  MakeCheck(frame, "Andere Fraktion aus", "hideOtherFaction", 234)
-  MakeCheck(frame, "Englische Namen", "showEnglish", 384)
-
-  -- Legende
-  local leg = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  leg:SetPoint("BOTTOMRIGHT", -14, 16)
-  leg:SetText(Colorize("ff4040", "zu niedrig") .. "  " .. Colorize("ff9933", "schwer") .. "  " ..
-    Colorize("40ff40", "optimal") .. "  " .. Colorize("ffff40", "ok") .. "  " .. Colorize("9d9d9d", "grau"))
-
-  frame:SetScript("OnShow", RefreshList)
-end
-
+-- Das alte Dungeon-Fenster (Liste aller Dungeons) ist entfernt: Dungeons laufen jetzt über das
+-- Dungeon-Quest-Fenster (/dq) und den Schritt-Guide. DG.Toggle bleibt für alte Aufrufe und öffnet /dq.
 function DG.Toggle()
-  if not frame then CreateMainFrame() end
-  if frame:IsShown() then frame:Hide() else frame:Show() end
+  if DG.ToggleDungeonQuests then DG.ToggleDungeonQuests() end
 end
 
 ---------------------------------------------------------------------------
@@ -305,7 +152,8 @@ local function CreateMinimapButton()
   btn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
   btn:RegisterForDrag("LeftButton")
   btn:SetScript("OnClick", function(_, button)
-    if button == "RightButton" and DG.ToggleGuide then DG.ToggleGuide() else DG.Toggle() end
+    -- Linksklick: Schritt-Guide (das eigentliche Addon), Rechtsklick: Dungeon-Quests
+    if button == "RightButton" then DG.Toggle() elseif DG.ToggleGuide then DG.ToggleGuide() end
   end)
   btn:SetScript("OnDragStart", function(self) self:StartMoving() end)
   btn:SetScript("OnDragStop", function(self)
@@ -318,8 +166,8 @@ local function CreateMinimapButton()
   btn:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:AddLine("Alu Guide")
-    GameTooltip:AddLine("Linksklick: Dungeonguide", 1, 1, 1)
-    GameTooltip:AddLine("Rechtsklick: Schritt-Guide", 1, 1, 1)
+    GameTooltip:AddLine("Linksklick: Schritt-Guide ein/aus", 1, 1, 1)
+    GameTooltip:AddLine("Rechtsklick: Dungeon-Quests", 1, 1, 1)
     GameTooltip:AddLine("Ziehen: frei auf dem Bildschirm verschieben", 1, 1, 1)
     GameTooltip:AddLine("/dg knopf - zurück an die Minikarte", 0.6, 0.6, 0.6)
     GameTooltip:Show()
@@ -356,7 +204,7 @@ local function PrintOptimal(lvl, onlyNew)
   end
   if #names > 0 then
     if onlyNew then
-      print(PREFIX .. "Jetzt optimal: " .. table.concat(names, ", ") .. "  (/dg für Quests)")
+      print(PREFIX .. "Jetzt optimal: " .. table.concat(names, ", ") .. "  (/dq für Quests)")
     else
       print(PREFIX .. "Optimal für Level " .. lvl .. ": " .. table.concat(names, ", "))
     end
@@ -389,7 +237,6 @@ ev:SetScript("OnEvent", function(_, event, arg1)
   elseif event == "PLAYER_LEVEL_UP" then
     -- arg1 = neues Level (UnitLevel ist hier evtl. noch alt)
     PrintOptimal(arg1, true)
-    if frame and frame:IsShown() then C_Timer.After(0.5, RefreshList) end
   end
 end)
 
@@ -407,8 +254,8 @@ SlashCmdList.DUNGEONGUIDE = function(msg)
     DG.minimapButton:Show()
     UpdateMinimapPos(DG.minimapButton)
   elseif msg == "hilfe" or msg == "help" then
-    print(PREFIX .. "/dg - Dungeons  |  /sg - Schritt-Guide  |  /lg - Levelroute und Questlog-Übersicht  |  /dg jetzt - optimale Dungeons im Chat  |  /dg minimap - Knopf an/aus  |  /dg knopf - Knopf zurück an die Minikarte")
+    print(PREFIX .. "/sg - Schritt-Guide  |  /dq - Dungeon-Quests  |  /lg - Levelroute  |  /dg jetzt - optimale Dungeons im Chat  |  /dg minimap - Knopf an/aus  |  /dg knopf - Knopf zurück an die Minikarte  |  /alu - alle Befehle")
   else
-    DG.Toggle()
+    DG.Toggle()  -- früher das alte Dungeon-Fenster, jetzt Dungeon-Quests
   end
 end

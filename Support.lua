@@ -183,7 +183,7 @@ SlashCmdList.ALUGUIDE = function(msg)
     return
   end
   print(PREFIX .. "Version " .. Meta("Version") .. " - die wichtigsten Befehle:")
-  print("  /sg  Schritt-Guide · /dg  Dungeon-Guide · /dq  Dungeon-Quests · /lg  Levelroute")
+  print("  /sg  Schritt-Guide (auch Linksklick auf den Minikarten-Knopf) · /dq  Dungeon-Quests · /lg  Levelroute")
   print("  /nachkauf  Nachkauf-Liste · /plunder  Plunderverkauf · /taschen  Taschen aufräumen")
   print("  /aufraeumen  Questlog aufräumen · /abgeben  Abgaben · /ahpreise  Auktionshaus-Preise")
   print("  /belohnung  Questbelohnungen · /autoquest  Quests annehmen/abgeben · /ruhestein  Ruhestein")

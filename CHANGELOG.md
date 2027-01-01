@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.9.2
+- Altes Dungeon-Fenster (Dungeonliste) entfernt
+- Minikarten-Knopf: Linksklick öffnet den Schritt-Guide, Rechtsklick die Dungeon-Quests
+- `/dg` öffnet jetzt die Dungeon-Quests
+
 ## 1.9.1
 - Hinweis auf neue Versionen kommt höchstens einmal am Tag
 

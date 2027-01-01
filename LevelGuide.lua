@@ -326,7 +326,7 @@ local function BuildText()
     end
     if #names > 0 then
       add(" ")
-      add("|cffffd100Dungeons jetzt optimal:|r " .. C("40ff40", table.concat(names, ", ")) .. C("9d9d9d", "  (/dg)"))
+      add("|cffffd100Dungeons jetzt optimal:|r " .. C("40ff40", table.concat(names, ", ")) .. C("9d9d9d", "  (/dq)"))
     end
   end
 
@@ -502,7 +502,7 @@ local function CreateMain()
   local b0 = Btn("Gebiet erledigt", function() DG.MarkZoneDone() end)
   local b1 = Btn("Schritt-Guide", function() if DG.ToggleGuide then DG.ToggleGuide() end end, b0)
   local b2 = Btn("Mini-Anzeige", function() DG.ToggleMini() end, b1)
-  local b3 = Btn("Dungeonguide", function() DG.Toggle() end, b2)
+  local b3 = Btn("Dungeon-Quests", function() DG.Toggle() end, b2)
   Btn("Ganze Route", function() DG.PrintRoute() end, b3)
 
   frame:SetScript("OnShow", Refresh)

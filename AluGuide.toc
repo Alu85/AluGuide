@@ -5,7 +5,7 @@
 ## X-License: GPL-3.0
 ## X-Copyright: Copyright (C) 2026 Alu
 ## X-Website: https://github.com/Alu85/AluGuide
-## Version: 1.9.1
+## Version: 1.9.2
 ## SavedVariables: DungeonGuideDB, DungeonGuideRecDB
 ## SavedVariablesPerCharacter: DungeonGuideCharDB
 

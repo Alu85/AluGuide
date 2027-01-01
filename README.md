@@ -7,7 +7,7 @@ Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
 ## Was das Addon macht
 
 - **Schritt-Guide** (`/sg`): zeigt dir das beste Questgebiet für dein Level (EP pro Minute, inklusive Reisezeit), den nächsten Schritt, den Weg dorthin und eine Alternative.
-- **Dungeons** (`/dg`, `/dq`): welcher Dungeon gerade lohnt, welche Dungeon-Quests du hast und wo du die übrigen abholst.
+- **Dungeons** (`/dq`): welcher Dungeon gerade lohnt, welche Dungeon-Quests du hast und wo du die übrigen abholst.
 - **Quests automatisch** annehmen und abgeben (`/autoquest`), graue Quests ohne Nutzen werden übersprungen.
 - **Questbelohnung** passend zu Klasse und Talenten wählen (`/belohnung`).
 - **Questlog aufräumen** (`/aufraeumen`): graue Quests, die nichts mehr bringen.
@@ -20,7 +20,7 @@ Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
 - **Ruhestein-Tipp** und **Abgaben auf dem Weg** (`/ruhestein`, `/abgeben`).
 - **Fehler melden** (`/alu fehler`): fertiger Bericht zum Kopieren.
 
-`/alu` zeigt alle Befehle im Spiel.
+`/alu` zeigt alle Befehle im Spiel. Der Knopf an der Minikarte öffnet den Schritt-Guide (Rechtsklick: Dungeon-Quests).
 
 ## Installation
 

@@ -1,6 +1,6 @@
 # Alu Guide
 
-Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
+**Levelguide / Leveling Guide** – Level-, Quest- und Dungeonhelfer (Addon) für **WoW Forever** (World of Warcraft Forever, deutscher Client).
 
 > Nur für den **deutschen** Spielclient gebaut. Viele Erkennungen laufen über deutsche Texte.
 

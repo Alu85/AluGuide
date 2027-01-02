@@ -430,9 +430,16 @@ local function WayMins(e)
   return " · ~" .. math.floor(e.mins + 0.5) .. " Min. Weg"
 end
 
+
 local function Num(n)
   local s = tostring(math.floor(n))
   return s:reverse():gsub("(%d%d%d)", "%1."):reverse():gsub("^%.", "")
+end
+-- geschätzte EP pro Stunde eines Gebiets (Questen + Weg dorthin), gerundet auf 100
+local function PerHour(e)
+  if not (e and e.score and e.score > 0) then return "" end
+  local h = math.floor(e.score * 60 / 100 + 0.5) * 100
+  return " · ~" .. Num(h) .. " EP/Std"
 end
 
 -- Schritt mit selbst aufgezeichneten Daten ergänzen (genauer als Wiki/QuestieDB)
@@ -683,16 +690,16 @@ RenderInner = function()
   local now, way, extra, waySummary, wayTarget = {}, {}, {}, nil, nil
   -- Gebietswahl (kurz)
   if why == "vorschlag" and state.best then
-    now[#now + 1] = C("ff9933", "Gebiet: " .. guide.title) .. C("9d9d9d", " · " .. Num(state.best.xp) .. " EP" .. WayMins(state.best) .. ", beste Wahl")
+    now[#now + 1] = C("ff9933", "Gebiet: " .. guide.title) .. C("9d9d9d", " · " .. Num(state.best.xp) .. " EP" .. WayMins(state.best) .. PerHour(state.best) .. ", beste Wahl")
     if state.here and not Compact() then
       now[#now + 1] = C("9d9d9d", "  hier (" .. state.here.g.title .. ") nur " .. Num(state.here.xp) .. " EP · bleiben: /sg " .. state.here.g.title)
     end
   elseif why == "hier" and state.here and not Compact() then
     -- grün = hier (gewählt), gelb = Gebiet mit mehr EP, grau = ab wann sich der Wechsel lohnt
-    local line = C("40ff40", "Hier: " .. Num(state.here.xp) .. " EP")
+    local line = C("40ff40", "Hier: " .. Num(state.here.xp) .. " EP") .. C("9d9d9d", PerHour(state.here))
     if state.best and state.best.g ~= guide and (state.best.score or 0) > (state.here.score or 0) then
       line = line .. C("9d9d9d", " · ") .. C("ffd100", state.best.g.title .. ": " .. Num(state.best.xp) .. " EP") ..
-             C("9d9d9d", WayMins(state.best) .. " · hier lohnt noch")
+             C("9d9d9d", WayMins(state.best) .. PerHour(state.best) .. " · hier lohnt noch")
     else
       line = line .. C("40ff40", " · beste Wahl")
     end
@@ -703,7 +710,16 @@ RenderInner = function()
   -- alternatives Gebiet mit EP (falls du lieber woanders hinwillst)
   if (why == "vorschlag" or why == "hier") and state.alt and state.alt.g ~= guide and not Compact() then
     now[#now + 1] = C("9d9d9d", "  Alternativ: " .. state.alt.g.title .. ": " .. Num(state.alt.xp) .. " EP" ..
-                    WayMins(state.alt) .. " · wechseln: /sg " .. state.alt.g.title)
+                    WayMins(state.alt) .. PerHour(state.alt) .. " · wechseln: /ag guide " .. state.alt.g.title)
+  end
+  -- deine echte EP-Rate (gemessen, Pausen zählen nicht)
+  if not Compact() and DG.XPRate then
+    local okR, rate, mob, eta = pcall(DG.XPRate)
+    if okR and rate then
+      now[#now + 1] = C("66ccff", "  Deine Rate: ") .. C("ffffff", Num(math.floor(rate / 100 + 0.5) * 100) .. " EP/Std") ..
+        C("9d9d9d", " (davon Gegner " .. math.floor(mob * 100 + 0.5) .. " %)" ..
+        (eta and (" · Level " .. (UnitLevel("player") + 1) .. " in ~" .. math.max(1, math.floor(eta + 0.5)) .. " Min.") or ""))
+    end
   end
   -- du verlässt das Gebiet: lohnender Dungeon / fertige Quests hier zuerst
   DG.NearShownKey = nil

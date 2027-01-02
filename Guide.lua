@@ -1078,13 +1078,13 @@ local function CreateGuideFrame()
     d:Show()
   end
   local clean = Icon(function(self)
-      local t = { "Aufräumen: graue Quests abbrechen / Questreste löschen" }
+      local t = { "Aufräumen: graue Quests abbrechen / Questreste zum Löschen an den Mauszeiger" }
       for _, n in ipairs(self.names or {}) do t[#t + 1] = n end
       t[#t + 1] = "|cff9d9d9dKlassenquests, wichtige Vorquests und Abgaben auf deinem Weg bleiben.|r"
       return t
     end,
     function(self)
-      Confirm("Aufräumen - graue Quests (kaum noch EP) werden abgebrochen, Questreste gelöscht:\n\n" ..
+      Confirm("Aufräumen - graue Quests (kaum noch EP) werden abgebrochen, Questreste kommen zum Löschen an den Mauszeiger:\n\n" ..
               table.concat(self.names or {}, "\n") .. "\n\nWirklich?",
               function() SlashCmdList.DGCLEANUP("jetzt"); C_Timer.After(1, Render) end)
     end,

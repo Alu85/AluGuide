@@ -4,7 +4,7 @@
 --   * alte Ausrüstung (seelengebunden, schlechter als das Angelegte, auch für die Zweitrolle nutzlos)
 --   * Belohnungen, die nur wegen des Verkaufswerts gewählt wurden
 --   * altes Essen/Trinken, wenn genug besseres dabei ist (nie Buff-Essen)
--- Questreste (Questgegenstände ohne aktive Quest) löscht der Knopf "Aufräumen" nach Rückfrage.
+-- Questreste (Questgegenstände ohne aktive Quest): der Knopf "Aufräumen" legt sie an den Mauszeiger, du bestätigst das Löschen.
 -- An/aus: /taschen alt|gold|essen an|aus   /taschen = Übersicht
 local ADDON, DG = ...
 
@@ -339,19 +339,21 @@ function DG.QuestLeftovers()
   return out
 end
 
+-- Löschen darf ein Addon in Forever nicht selbst (DeleteCursorItem ist gesperrt, "Interface-Aktion ...
+-- fehlgeschlagen"). Darum: den ersten Questrest an den Mauszeiger nehmen - du klickst daneben, und das Spiel
+-- fragt wie gewohnt "Wirklich zerstören?". Beim nächsten Klick auf "Aufräumen" kommt der nächste.
 function DG.DeleteQuestLeftovers()
-  local n = 0
-  for _, it in ipairs(DG.QuestLeftovers()) do
-    if C_Container and C_Container.PickupContainerItem then C_Container.PickupContainerItem(it.bag, it.slot)
-    elseif PickupContainerItem then PickupContainerItem(it.bag, it.slot) end
-    if CursorHasItem and CursorHasItem() then
-      DeleteCursorItem()
-      n = n + 1
-      print(PREFIX .. "Gelöscht (Questrest): " .. it.link)
-    end
+  local list = DG.QuestLeftovers()
+  local it = list[1]
+  if not it then return 0 end
+  if CursorHasItem and CursorHasItem() and ClearCursor then ClearCursor() end
+  if C_Container and C_Container.PickupContainerItem then C_Container.PickupContainerItem(it.bag, it.slot)
+  elseif PickupContainerItem then PickupContainerItem(it.bag, it.slot) end
+  if CursorHasItem and CursorHasItem() then
+    print(PREFIX .. "Questrest am Mauszeiger: " .. it.link .. " - zum Löschen neben die Fenster klicken und bestätigen." ..
+          (#list > 1 and (" Danach noch " .. (#list - 1) .. " weitere (nochmal \"Aufräumen\")." ) or ""))
   end
-  if ClearCursor then ClearCursor() end
-  return n
+  return 1
 end
 
 ---------------------------------------------------------------------------

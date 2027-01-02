@@ -1,6 +1,7 @@
 # Änderungen
 
 ## Unveröffentlicht
+- Neu: Auktionshaus-Scan zeigt den Fortschritt auf dem Knopf (Restzeit geschätzt aus dem letzten Scan, beim Einlesen in Prozent)
 - Neu: Hat ein NPC nur eine Gesprächsoption (Händler, Bank, Lehrer, Flugmeister), öffnet sich das Fenster direkt – Umschalttaste = diesmal nicht
 - Neu: geschätzte EP pro Stunde je Gebiet im Schritt-Guide (Questen + Reisezeit)
 - Neu: deine echte EP-Rate (gemessen, Pausen zählen nicht) mit Anteil Gegner-EP und Zeit bis zum nächsten Level (`/ag ep`, zurücksetzen: `/ag ep reset`)

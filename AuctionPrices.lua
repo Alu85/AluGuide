@@ -50,21 +50,37 @@ end
 ---------------------------------------------------------------------------
 local scanning, btn = false, nil
 local ev = CreateFrame("Frame")
+local scanStart, reading, ticker = 0, false, nil
+
+-- Fortschritt auf dem Knopf: erst warten wir auf die Daten vom Server (Dauer schwankt, Schätzung aus dem
+-- letzten Scan), dann wird gelesen (in Prozent)
+local function ShowProgress(pct)
+  if not btn then return end
+  if pct then btn:SetText("Lese ... " .. pct .. " %") return end
+  local el = math.floor(GetTime() - scanStart)
+  local est = DungeonGuideDB and DungeonGuideDB.ahScanSecs
+  if est and est > el then btn:SetText("Scan ... noch ~" .. math.max(1, math.floor(est - el + 0.5)) .. " s")
+  else btn:SetText("Scan ... " .. el .. " s") end
+end
 
 local function Finish(read)
-  scanning = false
+  scanning, reading = false, false
+  if ticker then ticker:Cancel(); ticker = nil end
   if btn then btn:Enable(); btn:SetText("Preise scannen") end
   local n = 0
   for _ in pairs(read) do n = n + 1 end
   if n == 0 then print(PREFIX .. "Auktionshaus: keine Angebote gelesen.") return end
   local st = Store()
   st.p, st.t = read, time()
-  print(PREFIX .. "Auktionshaus: Preise für " .. n .. " Gegenstände gespeichert.")
+  local secs = math.floor(GetTime() - scanStart + 0.5)
+  DungeonGuideDB.ahScanSecs = secs   -- für die Schätzung beim nächsten Mal
+  print(PREFIX .. "Auktionshaus: Preise für " .. n .. " Gegenstände gespeichert (" .. secs .. " Sekunden).")
 end
 
 -- Einträge lesen (in Häppchen, damit das Spiel nicht hängt)
 local function ReadAll(count, info)
   local read, i = {}, 1
+  reading = true
   local function Step()
     local stop = math.min(count, i + 499)
     for k = i, stop do
@@ -76,6 +92,7 @@ local function ReadAll(count, info)
       end
     end
     i = stop + 1
+    ShowProgress(math.floor(math.min(i - 1, count) / math.max(count, 1) * 100))
     if i <= count then C_Timer.After(0.01, Step) else Finish(read) end
   end
   Step()
@@ -134,8 +151,15 @@ function DG.ScanAH()
     print(PREFIX .. "Dieses Auktionshaus kann ich nicht auslesen.")
     return
   end
-  if btn then btn:Disable(); btn:SetText("Scanne ...") end
-  print(PREFIX .. "Auktionshaus wird gescannt - einen Moment ...")
+  scanStart, reading = GetTime(), false
+  if btn then btn:Disable() end
+  ShowProgress()
+  if C_Timer.NewTicker then
+    ticker = C_Timer.NewTicker(1, function() if scanning and not reading then ShowProgress() end end)
+  end
+  local est = DungeonGuideDB and DungeonGuideDB.ahScanSecs
+  print(PREFIX .. "Auktionshaus wird gescannt" .. (est and (" - dauert etwa " .. est .. " Sekunden") or " - einen Moment") ..
+        " (Fortschritt auf dem Knopf) ...")
   C_Timer.After(60, function() if scanning then print(PREFIX .. "Scan hat nicht geantwortet - bitte später nochmal.") Finish({}) end end)
 end
 

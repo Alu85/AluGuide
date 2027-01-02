@@ -144,20 +144,27 @@ ev:SetScript("OnEvent", function(_, event)
 end)
 
 ---------------------------------------------------------------------------
--- Bankier: das Schließfach gleich öffnen (sonst muss man erst "Ich möchte einen Blick in mein
--- Schließfach werfen" anklicken). Nur wenn der Bankier keine Quests hat. Umschalttaste = diesmal nicht.
--- /autoquest bank an|aus
+-- NPC mit nur EINER Gesprächsoption: gleich öffnen, wenn es eine harmlose Standard-Option ist
+-- (Händler "Lasst mich Eure Waren sehen", Bank, Lehrer, Flugmeister). Nur wenn der NPC keine Quests hat.
+-- Andere einzelne Optionen (z. B. "Ich bin bereit" - startet evtl. ein Ereignis) werden NICHT angeklickt.
+-- Umschalttaste = diesmal nicht.   /autoquest bank an|aus (Name von früher, gilt für alle diese NPCs)
 ---------------------------------------------------------------------------
-local BANK_TEXT = { "schließfach", "bank", "vault" }
+local SAFE_TYPES = { banker = true, vendor = true, trainer = true, taxi = true }
+local SAFE_TEXT = {
+  "schließfach", "bank", "vault",                                  -- Bank
+  "waren", "kaufen", "handeln", "goods", "browse", "buy",          -- Händler
+  "ausbild", "trainier", "lehr", "train",                          -- Lehrer
+  "fliegen", "flug", "fly", "flight",                              -- Flugmeister
+}
 local function BankOption()
   if not (C_GossipInfo and C_GossipInfo.GetOptions) then return nil end
   if #(C_GossipInfo.GetAvailableQuests() or {}) > 0 or #(C_GossipInfo.GetActiveQuests() or {}) > 0 then return nil end
   local opts = C_GossipInfo.GetOptions() or {}
   if #opts ~= 1 then return nil end  -- nur eindeutige Fälle
   local o = opts[1]
+  if o.type and SAFE_TYPES[o.type] then return o end
   local txt = (o.name or ""):lower()
-  if o.type == "banker" then return o end
-  for _, w in ipairs(BANK_TEXT) do if txt:find(w, 1, true) then return o end end
+  for _, w in ipairs(SAFE_TEXT) do if txt:find(w, 1, true) then return o end end
   return nil
 end
 local bankEv = CreateFrame("Frame")
@@ -183,6 +190,6 @@ SlashCmdList.DGAUTOQUEST = function(msg)
   elseif msg == "bank aus" then DB().autoBank = false end
   print(PREFIX .. "Quests automatisch annehmen/abgeben: " .. (DB().autoQuest ~= false and "AN" or "aus") ..
     " · graue Quests, die nichts bringen: " .. (DB().autoGrey and "auch annehmen" or "nicht annehmen") ..
-    " · Bankfach direkt öffnen: " .. (DB().autoBank == false and "aus" or "an") ..
+    " · Händler/Bank/Lehrer/Flugmeister direkt öffnen: " .. (DB().autoBank == false and "aus" or "an") ..
     "  (/autoquest an|aus, /autoquest grau an|aus, /autoquest bank an|aus - Umschalttaste halten = diesmal nicht)")
 end

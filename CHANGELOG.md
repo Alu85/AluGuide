@@ -1,5 +1,8 @@
 # Änderungen
 
+## Unveröffentlicht
+- (noch nichts – Neuerungen werden hier gesammelt und mit dem nächsten Update veröffentlicht)
+
 ## 1.9.4
 - Tooltip in der Tasche: Hinweis „Alt+Klick: beim nächsten Händler verkaufen“ (bei markierten: „Alt+Klick = aufheben“)
 

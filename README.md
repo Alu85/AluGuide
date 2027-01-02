@@ -6,9 +6,10 @@ Level-, Quest- und Dungeonhelfer für **WoW Forever** (deutscher Client).
 
 ## Was das Addon macht
 
-- **Schritt-Guide** (`/ag guide`): zeigt dir das beste Questgebiet für dein Level (EP pro Minute, inklusive Reisezeit), den nächsten Schritt, den Weg dorthin und eine Alternative.
+- **Schritt-Guide** (`/ag guide`): zeigt dir das beste Questgebiet für dein Level mit den EP, die du dort noch holen kannst, und der Reisezeit dorthin (gewählt wird das Gebiet, das unterm Strich am schnellsten EP bringt), dazu den nächsten Schritt, den Weg dorthin und eine Alternative.
 - **Dungeons** (`/ag dungeon`): welcher Dungeon gerade lohnt, welche Dungeon-Quests du hast und wo du die übrigen abholst.
 - **Quests automatisch** annehmen und abgeben (`/ag autoquest`), graue Quests ohne Nutzen werden übersprungen.
+  Wer beim Questgeber selbst auswählen will: **Umschalttaste (Shift) gedrückt halten**, dann nimmt das Addon diesmal nichts automatisch an oder ab.
 - **Questbelohnung** passend zu Klasse und Talenten wählen (`/ag belohnung`).
 - **Questlog aufräumen** (`/ag aufraeumen`): graue Quests, die nichts mehr bringen.
 - **Plunder verkaufen** und **reparieren** beim Händler (`/ag plunder`, `/ag taschen`), mit Auktionshaus-Prüfung.

@@ -150,9 +150,11 @@ end)
 -- Umschalttaste = diesmal nicht.   /autoquest bank an|aus (Name von früher, gilt für alle diese NPCs)
 ---------------------------------------------------------------------------
 local SAFE_TYPES = { banker = true, vendor = true, trainer = true, taxi = true }
+-- Symbole der Gesprächsoptionen (Datei-IDs): Bank, Flugmeister, Lehrer, Händler
+local SAFE_ICONS = { [132050] = true, [132057] = true, [132058] = true, [132060] = true }
 local SAFE_TEXT = {
   "schließfach", "bank", "vault",                                  -- Bank
-  "waren", "kaufen", "handeln", "goods", "browse", "buy",          -- Händler
+  "waren", "kaufen", "handeln", "anzubieten", "anbieten", "angebot", "goods", "browse", "buy",  -- Händler
   "ausbild", "trainier", "lehr", "train",                          -- Lehrer
   "fliegen", "flug", "fly", "flight",                              -- Flugmeister
 }
@@ -163,6 +165,7 @@ local function BankOption()
   if #opts ~= 1 then return nil end  -- nur eindeutige Fälle
   local o = opts[1]
   if o.type and SAFE_TYPES[o.type] then return o end
+  if o.icon and SAFE_ICONS[o.icon] then return o end
   local txt = (o.name or ""):lower()
   for _, w in ipairs(SAFE_TEXT) do if txt:find(w, 1, true) then return o end end
   return nil

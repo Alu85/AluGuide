@@ -132,8 +132,15 @@ ev:SetScript("OnEvent", function(_, event)
 end)
 ev:RegisterEvent("AUCTION_HOUSE_SHOW")
 
+local COOLDOWN = 15 * 60   -- das Spiel erlaubt einen Komplett-Abruf nur etwa alle 15 Minuten
 function DG.ScanAH()
   if scanning then return end
+  local last = DungeonGuideDB and DungeonGuideDB.ahLastScanReq
+  if last and time() - last < COOLDOWN then
+    local rest = math.ceil((COOLDOWN - (time() - last)) / 60)
+    print(PREFIX .. "Komplett-Scan erst in ~" .. rest .. " Min. wieder möglich - das Spiel erlaubt ihn nur etwa alle 15 Minuten.")
+    return
+  end
   if C_AuctionHouse and C_AuctionHouse.ReplicateItems then
     scanning = "replicate"
     ev:RegisterEvent("REPLICATE_ITEM_LIST_UPDATE")
@@ -152,6 +159,7 @@ function DG.ScanAH()
     return
   end
   scanStart, reading = GetTime(), false
+  DungeonGuideDB.ahLastScanReq = time()
   if btn then btn:Disable() end
   ShowProgress()
   if C_Timer.NewTicker then
@@ -160,7 +168,16 @@ function DG.ScanAH()
   local est = DungeonGuideDB and DungeonGuideDB.ahScanSecs
   print(PREFIX .. "Auktionshaus wird gescannt" .. (est and (" - dauert etwa " .. est .. " Sekunden") or " - einen Moment") ..
         " (Fortschritt auf dem Knopf) ...")
-  C_Timer.After(60, function() if scanning then print(PREFIX .. "Scan hat nicht geantwortet - bitte später nochmal.") Finish({}) end end)
+  C_Timer.After(60, function()
+    if scanning and not reading then
+      scanning = false
+      if ticker then ticker:Cancel(); ticker = nil end
+      if btn then btn:Enable(); btn:SetText("Preise scannen") end
+      ev:UnregisterEvent("REPLICATE_ITEM_LIST_UPDATE"); ev:UnregisterEvent("AUCTION_ITEM_LIST_UPDATE")
+      print(PREFIX .. "Der Server hat keine Daten geschickt (meist, weil der letzte Komplett-Scan weniger als 15 Minuten her ist). " ..
+            "Deine gespeicherten Preise bleiben erhalten - bitte in etwa 15 Minuten nochmal.")
+    end
+  end)
 end
 
 ---------------------------------------------------------------------------

@@ -123,6 +123,15 @@ local function MarkLine(tt, id)
     tt:AddLine("|cffff9933Alu Guide: wird beim Händler verkauft|r" ..
                (InBag(tt) and " |cff9d9d9d(Alt+Klick = aufheben)|r" or ""))
   elseif InBag(tt) then
+    -- verkauft es der Plunderverkauf ohnehin (z. B. "für dich nicht benutzbar", "alte Ausrüstung")? Dann sagen
+    local owner = tt:GetOwner()
+    local why = DG.JunkReason and owner.GetBagID and owner.GetID and DG.JunkReason(owner:GetBagID(), owner:GetID())
+    if why and why ~= "grau" then
+      tt:AddLine("|cffff9933Alu Guide: wird beim nächsten Händler verkauft|r |cff9d9d9d(" .. why .. ")|r")
+      return
+    elseif why == "grau" then
+      return  -- grauer Plunder: selbstverständlich, kein Extra-Hinweis
+    end
     local price = select(11, (C_Item and C_Item.GetItemInfo or GetItemInfo)(id))
     if price and price > 0 then
       tt:AddLine("|cff9d9d9dAlt+Klick: beim nächsten Händler verkaufen|r")

@@ -124,6 +124,20 @@ local function FindJunk()
   return list
 end
 
+-- für den Tooltip: wird dieser Taschenplatz beim nächsten Händler verkauft, und warum? (kurz zwischengespeichert)
+local planCache, planTime = nil, 0
+function DG.JunkReason(bag, slot)
+  if not Enabled() then return nil end
+  if not planCache or GetTime() - planTime > 3 then
+    local ok, list = pcall(FindJunk)
+    planCache, planTime = ok and list or {}, GetTime()
+  end
+  for _, it in ipairs(planCache) do
+    if it.bag == bag and it.slot == slot then return it.why or "grau" end
+  end
+  return nil
+end
+
 local function RepairOn() return DB().autoRepair ~= false end  -- Standard: an
 
 local atMerchant = false

@@ -1,6 +1,7 @@
 # Änderungen
 
 ## Unveröffentlicht
+- Neu: Tooltip in der Tasche zeigt, wenn ein Gegenstand beim nächsten Händler automatisch verkauft wird – mit Grund (z. B. „für dich nicht benutzbar“, „alte Ausrüstung“)
 - Behoben: Questreste löschen wurde vom Spiel blockiert („Interface-Aktion fehlgeschlagen“) – jetzt kommt der Gegenstand an den Mauszeiger und du bestätigst das Löschen selbst
 - Neu: Auktionshaus-Scan zeigt den Fortschritt auf dem Knopf (Restzeit geschätzt aus dem letzten Scan, beim Einlesen in Prozent); ein zweiter Scan innerhalb von 15 Minuten wird mit Hinweis verhindert, statt eine Minute zu hängen
 - Neu: Hat ein NPC nur eine Gesprächsoption (Händler, Bank, Lehrer, Flugmeister), öffnet sich das Fenster direkt – Umschalttaste = diesmal nicht

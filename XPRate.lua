@@ -33,7 +33,11 @@ end
 local lastXP, lastMax, lastLevel
 local lastGain, lastQuestXP, lastQuestT = 0, 0, 0
 local lastGainAmt, lastGainMin = 0, nil   -- letzte EP-Gutschrift (falls die Questabgabe erst danach gemeldet wird)
-local function ReadXP() return UnitXP("player") or 0, UnitXPMax("player") or 0, UnitLevel("player") or 0 end
+local function ReadXP()
+  local xp, max, lvl = UnitXP("player") or 0, UnitXPMax("player") or 0, UnitLevel("player") or 0
+  if issecretvalue and (issecretvalue(xp) or issecretvalue(max) or issecretvalue(lvl)) then return nil end
+  return xp, max, lvl
+end
 
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -53,6 +57,7 @@ ev:SetScript("OnEvent", function(_, event, a1, a2)
     end
   elseif event == "PLAYER_XP_UPDATE" then
     local xp, max, lvl = ReadXP()
+    if not xp then return end
     if not lastXP then lastXP, lastMax, lastLevel = xp, max, lvl return end
     local gain
     if lvl > lastLevel then gain = (lastMax - lastXP) + xp   -- Levelaufstieg dazwischen
@@ -71,6 +76,32 @@ ev:SetScript("OnEvent", function(_, event, a1, a2)
   end
 end)
 
+-- Manche Werte gibt das Spiel als "geheime Zahl" heraus (z. B. die Laufgeschwindigkeit): mit ihnen darf ein
+-- Addon nicht rechnen oder vergleichen, sonst gibt es einen Lua-Fehler. Darum alles nur geschützt abfragen.
+local function Plain(v) return not (issecretvalue and issecretvalue(v)) end
+local function Flag(fn, ...)
+  if not fn then return false end
+  local ok, v = pcall(fn, ...)
+  if not ok or not Plain(v) then return false end
+  return v and true or false
+end
+-- bewegt? über die Position auf der Karte (zwei Prüfungen hintereinander vergleichen)
+local lastX, lastY
+local function Moving()
+  local ok, moved = pcall(function()
+    local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    if not map or not Plain(map) then return false end
+    local pos = C_Map.GetPlayerMapPosition(map, "player")
+    if not pos then return false end
+    local x, y = pos:GetXY()
+    if not (x and y and Plain(x) and Plain(y)) then return false end
+    local m = lastX and (math.abs(x - lastX) + math.abs(y - lastY) > 0.0005)
+    lastX, lastY = x, y
+    return m and true or false
+  end)
+  return ok and moved or false
+end
+
 -- aktive Zeit zählen: bewegt, im Kampf oder in den letzten 3 Minuten EP bekommen
 local acc = 0
 ev:SetScript("OnUpdate", function(_, dt)
@@ -78,11 +109,8 @@ ev:SetScript("OnUpdate", function(_, dt)
   if acc < TICK then return end
   local step = acc; acc = 0
   if step > TICK * 3 then step = TICK end   -- Ladebildschirm o. Ä.: nicht als Spielzeit zählen
-  local moving = GetUnitSpeed and (GetUnitSpeed("player") or 0) > 0
-  local fight = UnitAffectingCombat and UnitAffectingCombat("player")
   local recent = GetTime() - lastGain < 180
-  local flying = UnitOnTaxi and UnitOnTaxi("player")
-  if moving or fight or recent or flying then
+  if recent or Moving() or Flag(UnitAffectingCombat, "player") or Flag(UnitOnTaxi, "player") then
     local m = Cur()
     m.sec = (m.sec or 0) + step
   end
@@ -97,8 +125,8 @@ function DG.XPRate()
   local mins = sec / 60
   if mins < MIN_ACTIVE or xp <= 0 then return nil, nil, nil, mins end
   local perHour = xp / mins * 60
-  local cur, max = UnitXP("player") or 0, UnitXPMax("player") or 0
-  local toLevel = (max > 0 and perHour > 0) and (max - cur) / perHour * 60 or nil
+  local cur, max = ReadXP()
+  local toLevel = (cur and max > 0 and perHour > 0) and (max - cur) / perHour * 60 or nil
   return perHour, (xp - quest) / xp, toLevel, mins
 end
 

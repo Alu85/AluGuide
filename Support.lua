@@ -186,7 +186,7 @@ local SUB = {
   aufraeumen = "DGCLEANUP", ["aufräumen"] = "DGCLEANUP", abgeben = "DGABGEBEN",
   ah = "DGAHPRICES", ahpreise = "DGAHPRICES", belohnung = "DGREWARD", autoquest = "DGAUTOQUEST",
   ruhestein = "DGHEARTH", rezepte = "DGREZEPTE", klasse = "DGKLASSE", teilen = "DGSHARE",
-  reparieren = "DGREPAIR", questitems = "DGQUESTITEMS", rec = "DGRECORD",
+  reparieren = "DGREPAIR", questitems = "DGQUESTITEMS", rec = "DGRECORD", eprate = "DGXPRATE", ep = "DGXPRATE",
 }
 local KEEP_WORD = { jetzt = true, minimap = true, knopf = true }  -- diese Wörter gehen mit an den Befehl
 
@@ -197,7 +197,7 @@ local function Help()
   print("  /ag nachkauf  Nachkauf-Liste · /ag plunder  Plunderverkauf · /ag taschen  Taschen aufräumen")
   print("  /ag aufraeumen  Questlog aufräumen · /ag abgeben  Abgaben · /ag ah  Auktionshaus-Preise")
   print("  /ag belohnung  Questbelohnungen · /ag autoquest  Quests annehmen/abgeben · /ag ruhestein  Ruhestein")
-  print("  /ag rezepte  Rezepte deiner Charaktere · /ag klasse  Klassenquests")
+  print("  /ag rezepte  Rezepte deiner Charaktere · /ag klasse  Klassenquests · /ag ep  deine EP-Rate")
   print("  " .. C("ffd100", "Alt+Klick") .. " auf einen Gegenstand in der Tasche: wird beim nächsten Händler verkauft (nochmal = aufheben, Liste: /ag plunder liste)")
   print("  " .. C("ff9933", "/ag fehler") .. "  Fehler melden (Bericht zum Kopieren)")
   print("  Fehler und Ideen: " .. C("66ccff", SUPPORT_URL))

@@ -2,7 +2,7 @@
 
 ## Unveröffentlicht
 - Neu: geschätzte EP pro Stunde je Gebiet im Schritt-Guide (Questen + Reisezeit)
-- Neu: deine echte EP-Rate (gemessen, Pausen zählen nicht) mit Anteil Gegner-EP und Zeit bis zum nächsten Level (`/eprate`, zurücksetzen: `/eprate reset`)
+- Neu: deine echte EP-Rate (gemessen, Pausen zählen nicht) mit Anteil Gegner-EP und Zeit bis zum nächsten Level (`/ag ep`, zurücksetzen: `/ag ep reset`)
 
 ## 1.9.4
 - Tooltip in der Tasche: Hinweis „Alt+Klick: beim nächsten Händler verkaufen“ (bei markierten: „Alt+Klick = aufheben“)

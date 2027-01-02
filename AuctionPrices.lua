@@ -173,7 +173,8 @@ function DG.ScanAH()
       scanning = false
       if ticker then ticker:Cancel(); ticker = nil end
       if btn then btn:Enable(); btn:SetText("Preise scannen") end
-      ev:UnregisterEvent("REPLICATE_ITEM_LIST_UPDATE"); ev:UnregisterEvent("AUCTION_ITEM_LIST_UPDATE")
+      -- nur abmelden, was es in diesem Spiel gibt (unbekannte Ereignisse geben sonst einen Lua-Fehler)
+      pcall(ev.UnregisterEvent, ev, "REPLICATE_ITEM_LIST_UPDATE"); pcall(ev.UnregisterEvent, ev, "AUCTION_ITEM_LIST_UPDATE")
       print(PREFIX .. "Der Server hat keine Daten geschickt (meist, weil der letzte Komplett-Scan weniger als 15 Minuten her ist). " ..
             "Deine gespeicherten Preise bleiben erhalten - bitte in etwa 15 Minuten nochmal.")
     end
